@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сладкий разбор — Сгущённое молоко</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
+<meta name="description" content="Интерактивная выставка о сгущённом молоке. Откройте 3D-банку и рассмотрите восемь её частей."></head><body>
+<header id="top"><div class="wrap bar">
+<a class="brand" href="#top"><svg viewBox="0 0 40 48" width="36" fill="currentColor"><path d="M20 1C18 8 2 21 2 29a18 18 0 0 0 36 0C38 21 24 8 20 1"/><path d="M9 29q1 10 11 11" fill="none" stroke="#fff9ee" stroke-width="3" stroke-linecap="round"/></svg>Сладкий разбор</a>
+<nav id="nav"><a href="#can">3D-банка</a><a href="#inside">Что внутри</a><a href="#choice">Как выбрать</a><a href="#ideas">Идеи</a></nav>
+<button id="about" data-i="info">О проекте</button><button id="menu" aria-label="Меню" aria-expanded="false" data-i="menu"></button>
+</div></header>
+<main>
+<section class="hero wrap" id="can">
+<div class="copy"><div id="intro">
+<div class="kicker">Интерактивный обзор</div>
+<h1>Сгущённое<br><em>молоко<svg viewBox="0 0 70 70"><path d="M9 38Q15 1 21 4T9 38M22 46Q56 7 59 16T22 46M30 59Q69 49 67 58T30 59"/></svg></em></h1>
+<p>Откройте банку и наклоните её, чтобы налить сгущёнку. Или разберите на восемь частей и рассмотрите каждую вблизи.</p>
+<div class="actions"><button class="primary" id="toggle" data-i="layers">Разобрать банку</button>
+<button id="open" class="secondary" data-i="lid" aria-pressed="false">Открыть</button></div></div>
+<div id="guide" hidden>
+<div class="kicker">Интерактивная схема</div>
+<h2>Как устроена <br>банка</h2>
+<p>Выберите номер на схеме или название в списке. Каждую часть можно повернуть отдельно.</p>
+<div id="parts"></div>
+</div>
+<div id="details" hidden>
+<button data-i="left" class="back" id="toSplit">К схеме</button>
+<div aria-live="polite">
+<div class="kicker" id="partNo"></div><h2 id="name"></h2>
+<p id="material"></p><p id="description"></p>
+<div id="legend" hidden><span>Крышка</span><span>Корпус</span></div>
+<div class="look"><span data-i="focus"></span><span id="look"></span></div>
+</div>
+</div>
+<div class="actions" id="assembly" hidden><button class="primary" id="assemble" data-i="can">Собрать банку</button>
+<button id="unroll" class="secondary" data-i="paper" hidden>Развернуть</button>
+<button id="section" class="secondary" data-i="cut" hidden>Сечение</button></div>
+</div>
+<div class="viewer" data-mode="0">
+<div class="stage">
+<svg class="orbit" viewBox="0 0 600 490" fill="none" aria-hidden="true">
+<ellipse cx="288" cy="252" rx="275" ry="104" transform="rotate(-22 288 252)" stroke="currentColor" stroke-dasharray="5 6" />
+<path fill="currentColor" d="M77 128q2 21 17 22-15 2-17 22-1-20-17-22 16-2 17-22M105 115q1 12 10 13-9 1-10 13-1-12-10-13 9-1 10-13M475 350q2 22 17 24-15 1-17 24-1-23-17-24 16-2 17-24"/>
+</svg>
+<div class="shadow"></div>
+<canvas tabindex="0" aria-label="Банка в 3D. Вращение стрелками, крен клавишами Q и E, масштаб плюсом и минусом. Home возвращает исходный вид. Enter открывает детали."></canvas>
+<div id="loading" role="status">Готовим банку…</div>
+<div id="markers" hidden></div>
+<div class="tools" role="group" aria-label="Управление моделью">
+<button id="expand" data-i="expand" aria-label="На весь экран"></button>
+<button id="plus" data-i="plus" aria-label="Приблизить"></button><button id="minus" data-i="minus" aria-label="Отдалить"></button><button id="reset" data-i="reset" aria-label="Сбросить вид"></button><button id="auto" data-i="play" aria-pressed="false" aria-label="Автовращение"></button>
+</div>
+<button class="secondary" id="extra" hidden></button>
+<div class="angles">
+<button aria-label="Выбрать ракурс" id="angle" aria-expanded="false" aria-controls="views" data-i="cube">Ракурс</button>
+<div id="views" hidden><button data-view="front">Спереди</button><button data-view="back">Сзади</button><button data-view="ingredients">К составу</button><button data-view="top">Сверху</button><button data-view="bottom">Снизу</button></div>
+</div>
+<output id="zoom" hidden></output>
+</div>
+<div id="hint"><span id="gesture" data-i="drag">Тяните в любую сторону</span><button id="pour" data-i="drop" hidden>Наклонить</button></div>
+<div class="selection" hidden>
+<button id="prev" data-i="left" aria-label="Предыдущая деталь"></button>
+<button id="pick" aria-expanded="false" aria-controls="picker"></button>
+<button id="next" data-i="right" aria-label="Следующая деталь"></button>
+<div id="picker" hidden></div></div>
+<div class="slider" hidden><label for="distance">Раздвинуть</label><input id="distance" type="range" min="0" max="100" value="100"><output for="distance">100%</output></div>
+<div class="modes" role="group" aria-label="Режим просмотра"><button aria-pressed="true" data-i="can">Целая банка</button><button aria-pressed="false" data-i="layers">Разборка</button><button aria-pressed="false" data-i="focus">Детали</button></div>
+</div>
+</section>
+<section class="cream" id="inside"><div class="wrap block">
+<div class="kicker">Состав и упаковка</div><h2>Что внутри</h2>
+<p>Чтобы получить сгущённое молоко с сахаром, из молока удаляют часть воды и добавляют сахар. От выбора молочной основы зависит в том числе жирность готового продукта.</p>
+<div class="cards">
+<details><summary data-i="drop">Молочная основа</summary>Стандарт допускает молоко и сухие молочные продукты. Чтобы узнать, что использовал производитель, прочитайте состав.</details>
+<details><summary data-i="cube">Сахар</summary>Обычно используют сахарозу. На полке встречается и концентрированное молоко без добавленного сахара. Для сладкого крема проверьте полное название.</details>
+<details><summary data-i="can">Упаковка</summary>У выставочной банки «Луговица» металлический корпус, бумажная этикетка и крышка с кольцом. Это вымышленный пример упаковки.</details>
+<details><summary data-i="temp">Хранение</summary>Найдите на этикетке условия для закрытой упаковки и отдельно для открытой. Обратите внимание и на температуру, и на срок.</details>
+</div>
+<div class="compare">
+<div><h3>Чем отличаются виды</h3><p>Сравните долю молочного жира в сгущённом молоке с сахаром. Здесь приведены категории международного стандарта <a href="#sources">Codex Alimentarius</a>. Названия на местной упаковке могут отличаться.</p></div>
+<dl>
+<div><dt>Обезжиренное</dt><dd>до 1% включительно</dd></div>
+<div><dt>Частично обезжиренное</dt><dd>больше 1%, меньше 8%</dd></div>
+<div><dt>Обычное</dt><dd>от 8%</dd></div>
+<div><dt>Повышенной жирности</dt><dd>от 16%</dd></div>
+</dl></div></div></section>
+<section class="wrap block split" id="choice"><div><div class="kicker">Памятка покупателя</div><h2>Как выбрать<br>банку</h2><div class="meter"><progress max="6" value="0" aria-label="Проверено"></progress><p id="progress" aria-live="polite"></p><button id="clear" data-i="reset" disabled>Снять отметки</button></div></div>
+<div class="list">
+<label><input type="checkbox">Проверьте полное название и вид молока.</label>
+<label><input type="checkbox">Прочитайте список ингредиентов.</label>
+<label><input type="checkbox">Сравните пищевую ценность на одинаковую массу.</label>
+<label><input type="checkbox">Отложите вздутые банки и банки с подтёками или глубокими вмятинами.</label>
+<label><input type="checkbox">Сверьте срок годности и условия хранения.</label>
+<label><input type="checkbox">Убедитесь, что жирность и наличие сахара вам подходят.</label>
+</div></section>
+<section class="cream" id="ideas"><div class="wrap block"><div class="kicker">На кухне</div><h2>С чем попробовать</h2>
+<div class="serving"><span>Порции</span><button aria-label="Уменьшить число порций" id="less" data-i="minus"></button><output aria-live="polite" id="qty">1</output><button aria-label="Увеличить число порций" id="more" data-i="plus"></button></div>
+<div class="recipes">
+<article><img src="assets/coffee.svg" alt="" loading="lazy"><h3>Кофе со льдом</h3><p></p>Размешайте сгущёнку в тёплом кофе. Остудите и перелейте в стакан со льдом.</article>
+<article><img src="assets/berries.svg" alt="" loading="lazy"><h3>Ягодный десерт</h3><p></p>Выложите йогурт в креманку. Добавьте вымытые ягоды и полейте сгущёнкой.</article>
+<article><img src="assets/pancakes.svg" alt="" loading="lazy"><h3>Блинчики с бананом</h3><p></p>Нарежьте банан кружочками и заверните в тёплые блинчики. Сверху добавьте сгущёнку.</article>
+</div></div></section>
+</main>
+<footer><div class="wrap block"><h2>Банка в деталях</h2><p>Теперь вы знаете, как устроена упаковка и где искать главное о продукте. У каждой банки своя этикетка — начните с неё.</p>
+<a class="primary" data-i="up" href="#can">Вернуться к банке</a>
+<div id="sources" class="sources">Источники <a href="https://www.fao.org/input/download/standards/173/CXS_282e.pdf">Codex · Состав и виды</a>
+<a href="https://inspection.canada.ca/en/preventive-controls/controls-food/metal-can-defects">CFIA · Устройство банки</a>
+<a href="https://www.gddmetal.com/easy-open-end.html">GDD · Крышка с кольцом</a>
+<a href="https://ask.fsis.usda.gov/article/Is-food-in-damaged-cans-dangerous">USDA · Повреждения</a><b>Сладкий разбор</b></div></div></footer>
+<dialog aria-label="О проекте"><form method="dialog"><button aria-label="Закрыть" data-i="close"></button></form><h3>О проекте</h3>«Сладкий разбор» — интерактивная выставка о сгущённом молоке. Марка «Луговица» и её упаковка придуманы для этой страницы. Все числа на этикетке демонстрационные. Разборка показывает устройство банки условно. В реальности шов и крепление не снимаются по отдельности. Источники собраны внизу страницы.<h3>Управление</h3>Потяните мышью или пальцем. Нажмите на часть банки, чтобы открыть подробности. Для наливания откройте крышку и наклоните банку вниз мышью или пальцем. Можно также нажать «Наклонить». Закройте и откройте банку, чтобы наполнить её снова. Для наклона вокруг оси экрана удерживайте Shift при перетаскивании или поверните два пальца. Масштаб меняют щипок и кнопки + и −. Увеличенную модель можно сдвигать двумя пальцами или перетаскиванием с Alt. В полноэкранном режиме работает и колесо мыши.<br><br>С клавиатуры выберите банку клавишей Tab. Стрелки поворачивают её, Q и E меняют крен, Home сбрасывает вид, Enter открывает детали.</dialog>
+<script src="assets/three.min.js"></script><script src="label.js"></script><script src="parts.js"></script><script src="pour.js"></script><script src="model.js"></script><script src="software.js"></script><script src="viewer.js"></script><script src="ui.js"></script></body></html>
